@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISSION.tel — Training · Apprenticeship · Empowerment · Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MISSION.TEL — ALL CSS SELF-CONTAINED
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#C9A84C;--deep:#1A2B3C;--cream:#F7F3EC;
+  --olive:#4A6741;--light:#FAFAF7;--text:#2C2C2A;
+  --muted:#6B6B68;--border:#E0DDD5;--white:#FFFFFF;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;color:var(--text);background:var(--light);font-size:16px;line-height:1.7;}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;line-height:1.2;}
+a{color:var(--gold);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;height:auto;display:block;}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+/* --- BUTTONS --- */
+.btn{display:inline-block;padding:12px 28px;border-radius:4px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;cursor:pointer;border:none;transition:opacity .2s,transform .15s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);text-decoration:none;}
+.btn-primary{background:var(--gold);color:var(--deep);}
+.btn-dark{background:var(--deep);color:#fff;}
+.btn-olive{background:var(--olive);color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid var(--gold);color:var(--gold);}
+.btn-outline-white{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;}
+.btn-sm{padding:7px 16px;font-size:13px;}
+
+/* --- BADGES / TAGS --- */
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px;}
+.badge-free{background:#EAF3DE;color:#3B6D11;}
+.badge-cert{background:#E6F1FB;color:#185FA5;}
+.badge-active{background:#EAF3DE;color:#3B6D11;}
+.badge-upcoming{background:#FAEEDA;color:#854F0B;}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.tag-blue{background:#E6F1FB;color:#185FA5;}
+.tag-green{background:#EAF3DE;color:#3B6D11;}
+.tag-amber{background:#FAEEDA;color:#854F0B;}
+
+/* --- SECTIONS --- */
+.section{padding:72px 0;}
+.section-bg{background:var(--cream);}
+.section-label{display:block;color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700;text-align:center;margin-bottom:10px;font-family:'Source Sans 3',sans-serif;}
+.section-title{font-size:34px;text-align:center;color:var(--deep);margin-bottom:10px;}
+.section-sub{color:var(--muted);text-align:center;max-width:540px;margin:0 auto 44px;font-size:16px;}
+.section-divider{width:50px;height:3px;background:var(--gold);margin:0 auto 44px;border-radius:2px;}
+
+/* --- CARDS --- */
+.card{background:var(--white);border:.5px solid var(--border);border-radius:8px;overflow:hidden;}
+.card-body{padding:20px;}
+
+/* --- GRID --- */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:580px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* --- NOTICE --- */
+.notice-info{background:#E6F1FB;border:.5px solid #B5D4F4;border-radius:6px;padding:12px 18px;font-size:14px;color:#185FA5;margin-bottom:24px;}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.site-header{background:var(--deep);position:sticky;top:0;z-index:999;box-shadow:0 2px 16px rgba(0,0,0,.22);}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;gap:28px;}
+.site-logo{text-decoration:none;flex-shrink:0;}
+.logo-text{font-family:'Playfair Display',serif;font-size:22px;color:#fff;letter-spacing:1px;}
+.logo-dot{color:var(--gold);}
+.primary-nav{flex:1;}
+.nav-list{display:flex;list-style:none;}
+.nav-list a{color:rgba(255,255,255,.8);font-size:13px;padding:0 13px;font-weight:400;letter-spacing:.4px;text-decoration:none;transition:color .2s;line-height:64px;display:block;}
+.nav-list a:hover,.nav-list a.active{color:var(--gold);}
+.header-cta{display:flex;gap:8px;flex-shrink:0;}
+.mobile-toggle{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1;padding:4px;}
+@media(max-width:860px){
+  .primary-nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--deep);padding:8px 0;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:998;}
+  .primary-nav.open{display:block;}
+  .nav-list{flex-direction:column;}
+  .nav-list a{line-height:1;padding:12px 2rem;border-bottom:.5px solid rgba(255,255,255,.07);}
+  .header-cta{display:none;}
+  .mobile-toggle{display:block;margin-left:auto;}
+}
+
+/* ============================================================
+   PAGES (SPA routing)
+   ============================================================ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero-section{background:linear-gradient(135deg,var(--deep) 0%,#2A3F52 55%,#1E3428 100%);padding:96px 0 108px;text-align:center;position:relative;overflow:hidden;}
+.hero-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.hero-inner{position:relative;z-index:2;}
+.hero-badge{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);font-size:11px;letter-spacing:2.5px;padding:6px 20px;border-radius:20px;margin-bottom:26px;font-weight:700;font-family:'Source Sans 3',sans-serif;}
+.hero-section h1{color:#fff;font-size:54px;line-height:1.1;max-width:720px;margin:0 auto 20px;}
+.hero-section h1 .gold{color:var(--gold);}
+.hero-sub{color:rgba(255,255,255,.75);font-size:18px;max-width:560px;margin:0 auto 22px;line-height:1.75;}
+.hero-tagline{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+.hero-tagline span{color:var(--gold);font-size:12px;letter-spacing:2.5px;font-weight:700;padding:0 18px;border-right:1px solid rgba(201,168,76,.35);font-family:'Source Sans 3',sans-serif;}
+.hero-tagline span:last-child{border-right:none;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+@media(max-width:600px){.hero-section h1{font-size:32px;}.hero-tagline span{font-size:10px;padding:0 10px;}}
+
+/* --- Inner page hero --- */
+.page-hero{padding:52px 0;text-align:center;background:var(--deep);}
+.page-hero h1{color:#fff;font-size:36px;margin-bottom:10px;}
+.page-hero p{color:rgba(255,255,255,.65);font-size:16px;}
+
+/* ============================================================
+   PILLARS
+   ============================================================ */
+.pillars-grid{max-width:1000px;margin:0 auto;}
+.pillar-card{background:#fff;border:.5px solid var(--border);border-radius:8px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;}
+.pillar-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.09);transform:translateY(-3px);}
+.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);}
+.pillar-icon{font-size:34px;margin-bottom:14px;}
+.pillar-card h3{font-size:18px;color:var(--deep);margin-bottom:10px;}
+.pillar-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ============================================================
+   COURSES
+   ============================================================ */
+.courses-grid{max-width:1100px;margin:0 auto;}
+.course-card{transition:box-shadow .25s,transform .25s;}
+.course-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px);}
+.course-thumb{height:100px;display:flex;align-items:center;justify-content:center;}
+.course-emoji{font-size:42px;}
+.course-cat{font-size:10px;letter-spacing:2.5px;font-weight:700;color:var(--gold);margin-bottom:6px;font-family:'Source Sans 3',sans-serif;}
+.course-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--deep);line-height:1.35;margin-bottom:10px;}
+.course-meta{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap;}
+.course-footer{display:flex;justify-content:space-between;align-items:center;}
+.course-actions{display:flex;gap:6px;align-items:center;}
+.wish-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px 6px;transition:color .2s;line-height:1;}
+.wish-btn.active,.wish-btn:hover{color:#D4537E;}
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px;}
+.filter-btn{padding:8px 20px;border-radius:4px;border:.5px solid var(--border);font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:var(--muted);text-decoration:none;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{background:var(--deep);color:#fff;border-color:var(--deep);}
+
+/* ============================================================
+   APPRENTICESHIP
+   ============================================================ */
+.apprent-grid{max-width:960px;margin:0 auto;}
+.apprent-card{transition:box-shadow .25s,transform .25s;}
+.apprent-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px);}
+.apprent-card .card-body{padding:22px;}
+.apprent-card h3{font-size:17px;color:var(--deep);margin-bottom:6px;}
+.apprent-org{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:12px;}
+.apprent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.apprent-excerpt{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.apprent-footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);}
+
+/* ============================================================
+   TRAINING SITES
+   ============================================================ */
+.sites-wrapper{overflow-x:auto;}
+.sites-table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px;}
+.sites-table th{background:var(--deep);color:#fff;padding:11px 14px;text-align:left;font-size:11px;letter-spacing:.8px;font-weight:700;font-family:'Source Sans 3',sans-serif;}
+.sites-table td{padding:11px 14px;border-bottom:.5px solid var(--border);}
+.sites-table tr:nth-child(even) td{background:#FAFAF7;}
+.sites-table a{color:var(--gold);}
+.site-search-bar{display:flex;gap:10px;max-width:640px;margin:0 auto 32px;}
+.site-search-bar input{flex:1;padding:10px 14px;border:.5px solid var(--border);border-radius:4px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--text);}
+.site-search-bar input:focus{outline:none;border-color:var(--gold);}
+
+/* ============================================================
+   WISHLIST CTA
+   ============================================================ */
+.wishlist-cta{background:var(--cream);border-radius:8px;padding:34px;max-width:600px;margin:44px auto 0;text-align:center;}
+.wishlist-cta-icon{font-size:28px;margin-bottom:12px;}
+.wishlist-cta h3{font-size:18px;color:var(--deep);margin-bottom:8px;}
+.wishlist-cta p{font-size:14px;color:var(--muted);margin-bottom:18px;}
+
+/* ============================================================
+   INVOLVE CARDS
+   ============================================================ */
+.involve-card{background:#fff;border:.5px solid var(--border);border-radius:8px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;}
+.involve-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px);}
+.involve-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);}
+.involve-icon{font-size:38px;margin-bottom:16px;}
+.involve-card h3{font-size:19px;color:var(--deep);margin-bottom:10px;}
+.involve-card p{font-size:14px;color:var(--muted);line-height:1.75;}
+
+/* ============================================================
+   SCRIPTURE BANNER
+   ============================================================ */
+.scripture-banner{background:var(--deep);padding:64px 0;text-align:center;}
+.scripture-banner blockquote{font-family:'Playfair Display',serif;font-size:21px;color:rgba(255,255,255,.9);max-width:700px;margin:0 auto 14px;line-height:1.75;font-style:italic;}
+.scripture-banner cite{color:var(--gold);font-size:12px;letter-spacing:2.5px;font-weight:700;font-style:normal;font-family:'Source Sans 3',sans-serif;}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto;}
+.about-text h2{font-size:30px;color:var(--deep);margin-bottom:18px;}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:14px;}
+.scripture-pull{background:var(--cream);border-left:3px solid var(--gold);padding:18px 22px;border-radius:0 6px 6px 0;font-style:italic;font-family:'Playfair Display',serif;font-size:16px;color:var(--deep);margin-top:22px;}
+.scripture-pull cite{display:block;font-style:normal;font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--gold);font-weight:700;margin-top:8px;letter-spacing:1.5px;}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.value-item{display:flex;gap:12px;align-items:flex-start;}
+.value-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.value-text h4{font-size:14px;color:var(--deep);margin-bottom:4px;}
+.value-text p{font-size:12px;color:var(--muted);line-height:1.6;}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr;}.values-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   REGISTRATION FORMS
+   ============================================================ */
+.reg-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:36px;flex-wrap:wrap;}
+.reg-tab{padding:10px 22px;border-radius:4px;border:.5px solid var(--border);font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--muted);transition:all .2s;}
+.reg-tab.active{background:var(--deep);color:#fff;border-color:var(--deep);}
+.mtel-form{max-width:560px;margin:0 auto;background:#fff;border:.5px solid var(--border);border-radius:8px;padding:36px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--muted);margin-bottom:6px;font-family:'Source Sans 3',sans-serif;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:.5px solid var(--border);border-radius:4px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--text);transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold);}
+.form-group textarea{height:90px;resize:vertical;}
+.form-section-title{font-size:13px;font-weight:700;color:var(--deep);margin:22px 0 14px;padding-bottom:8px;border-bottom:.5px solid var(--border);font-family:'Source Sans 3',sans-serif;letter-spacing:.5px;}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:8px;}
+.checkbox-item{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:var(--text);}
+.checkbox-item input{width:auto;}
+.btn-submit{width:100%;background:var(--deep);color:#fff;font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:14px;padding:13px;border-radius:4px;border:none;cursor:pointer;margin-top:8px;letter-spacing:.5px;transition:background .2s;}
+.btn-submit:hover{background:#253648;}
+.form-note{text-align:center;margin-top:14px;font-size:13px;color:var(--muted);}
+@media(max-width:560px){.form-row{grid-template-columns:1fr;}.mtel-form{padding:24px;}}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-wrap{padding:32px 0;}
+.dashboard-layout{display:grid;grid-template-columns:220px 1fr;min-height:560px;max-width:1060px;margin:0 auto;border:.5px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;}
+.dash-sidebar{background:var(--deep);padding:26px 0;}
+.dash-user{padding:0 20px 20px;border-bottom:.5px solid rgba(255,255,255,.12);margin-bottom:16px;}
+.dash-avatar{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:12px;}
+.dash-avatar.tutor{background:var(--olive);color:#fff;}
+.dash-user-name{color:#fff;font-size:14px;font-weight:600;}
+.dash-user-role{color:rgba(255,255,255,.45);font-size:10px;letter-spacing:1.5px;margin-top:2px;}
+.dash-nav ul{list-style:none;}
+.dash-nav li a{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,.68);text-decoration:none;font-size:13px;transition:all .2s;border-left:3px solid transparent;}
+.dash-nav li a:hover,.dash-nav li a.active{background:rgba(255,255,255,.09);color:#fff;text-decoration:none;}
+.dash-nav li a.active{border-left-color:var(--gold);}
+.dash-main{padding:30px;}
+.dash-title{font-size:22px;color:var(--deep);margin-bottom:22px;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.stat-card{background:var(--cream);border-radius:6px;padding:16px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;color:var(--deep);display:block;}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:.8px;font-weight:700;font-family:'Source Sans 3',sans-serif;}
+.dash-section{margin-bottom:28px;padding-bottom:24px;border-bottom:.5px solid var(--border);}
+.dash-section:last-child{border-bottom:none;}
+.dash-section h2{font-size:17px;color:var(--deep);margin-bottom:14px;font-family:'Source Sans 3',sans-serif;font-weight:700;}
+.enrolled-list{display:flex;flex-direction:column;gap:10px;}
+.enrolled-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--cream);border-radius:6px;}
+.enrolled-info{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--deep);}
+.avail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.progress-item{margin-bottom:14px;}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+.progress-bar{height:6px;background:#E8E5DF;border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .6s ease;}
+.schedule-item{display:flex;gap:14px;padding:12px 0;border-bottom:.5px solid var(--border);}
+.schedule-item:last-child{border-bottom:none;}
+.sched-date{background:var(--deep);color:#fff;border-radius:4px;padding:7px 10px;text-align:center;min-width:46px;flex-shrink:0;}
+.sched-day{font-size:9px;letter-spacing:1.5px;font-weight:700;font-family:'Source Sans 3',sans-serif;}
+.sched-num{font-family:'Playfair Display',serif;font-size:22px;line-height:1.1;}
+.sched-info h4{font-size:14px;color:var(--deep);margin-bottom:2px;font-family:'Source Sans 3',sans-serif;font-weight:600;}
+.sched-info p{font-size:12px;color:var(--muted);}
+@media(max-width:680px){.dashboard-layout{grid-template-columns:1fr;}.stat-row{grid-template-columns:repeat(2,1fr);}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:var(--deep);padding:56px 0 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+.footer-brand p{color:rgba(255,255,255,.5);font-size:13px;line-height:1.8;margin-top:12px;}
+.footer-scripture-quote{color:var(--gold);font-style:italic;font-size:13px;margin-top:12px;font-family:'Playfair Display',serif;}
+.footer-col h4{color:#fff;font-size:10px;letter-spacing:2.5px;font-weight:700;margin-bottom:16px;font-family:'Source Sans 3',sans-serif;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;transition:color .2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{border-top:.5px solid rgba(255,255,255,.12);padding-top:22px;text-align:center;color:rgba(255,255,255,.3);font-size:12px;}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   LOGIN PAGE
+   ============================================================ */
+.login-box{max-width:420px;margin:0 auto;background:#fff;border:.5px solid var(--border);border-radius:8px;padding:36px;}
+.login-box h2{font-size:22px;color:var(--deep);margin-bottom:6px;text-align:center;}
+.login-box p{font-size:14px;color:var(--muted);text-align:center;margin-bottom:24px;}
+.login-divider{display:flex;gap:8px;margin-bottom:8px;}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.text-center{text-align:center;}
+.no-results{color:var(--muted);font-size:15px;text-align:center;padding:24px 0;}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="#" class="site-logo" onclick="showPage('home')">
+      <span class="logo-text">MISSION<span class="logo-dot">.tel</span></span>
+    </a>
+    <nav class="primary-nav" id="primary-nav">
+      <ul class="nav-list">
+        <li><a href="#" onclick="showPage('home')"   id="nav-home">Home</a></li>
+        <li><a href="#" onclick="showPage('courses')" id="nav-courses">Courses</a></li>
+        <li><a href="#" onclick="showPage('apprenticeships')" id="nav-apprenticeships">Apprenticeships</a></li>
+        <li><a href="#" onclick="showPage('sites')"  id="nav-sites">Training Sites</a></li>
+        <li><a href="#" onclick="showPage('about')"  id="nav-about">About</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <button class="btn btn-outline btn-sm" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('register')">Register</button>
+    </div>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-inner container">
+      <div class="hero-badge">VOLUNTEER-SUSTAINED CHRISTIAN INITIATIVE</div>
+      <h1>Wholistic <span class="gold">Empowerment</span><br>&amp; Development</h1>
+      <p class="hero-sub">Where urgent physical survival meets long-term economic thriving and Christian growth — one life at a time.</p>
+      <div class="hero-tagline">
+        <span>TRAINING</span><span>APPRENTICESHIP</span><span>EMPOWERMENT</span><span>DEVELOPMENT</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('register')">Join as a Learner</button>
+        <button class="btn btn-outline-white" onclick="showReg('tutor')">Volunteer as a Tutor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">OUR PILLARS</span>
+      <h2 class="section-title">Built on Four Foundations</h2>
+      <p class="section-sub">Every programme at MISSION.tel addresses body, mind, skill and spirit together.</p>
+      <div class="section-divider"></div>
+      <div class="pillars-grid grid-4">
+        <div class="pillar-card"><div class="pillar-icon">📚</div><h3>Training</h3><p>Online, classroom &amp; location-based courses taught by volunteer tutors.</p></div>
+        <div class="pillar-card"><div class="pillar-icon">🛠️</div><h3>Apprenticeship</h3><p>Real-world placements with host organisations offering hands-on skills.</p></div>
+        <div class="pillar-card"><div class="pillar-icon">💡</div><h3>Empowerment</h3><p>Life skills, financial literacy and personal development programmes.</p></div>
+        <div class="pillar-card"><div class="pillar-icon">✝️</div><h3>Development</h3><p>Spiritual formation and Christian discipleship woven through every journey.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED COURSES -->
+  <section class="section section-bg">
+    <div class="container">
+      <span class="section-label">FEATURED COURSES</span>
+      <h2 class="section-title">Start Learning Today</h2>
+      <p class="section-sub">Browse volunteer-led courses available online, in person, or at your own location.</p>
+      <div class="section-divider"></div>
+      <div class="courses-grid grid-4">
+        <div class="card course-card"><div class="course-thumb" style="background:#EAF3DE"><span class="course-emoji">🌱</span></div><div class="card-body"><div class="course-cat">AGRICULTURE</div><div class="course-title">Sustainable Smallholder Farming</div><div class="course-meta"><span>⏱ 6 weeks</span><span>💻 Online</span></div><div class="course-footer"><div><span class="badge badge-free">Free</span></div><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card"><div class="course-thumb" style="background:#E6F1FB"><span class="course-emoji">💰</span></div><div class="card-body"><div class="course-cat">FINANCIAL LITERACY</div><div class="course-title">Money Management &amp; Savings</div><div class="course-meta"><span>⏱ 4 weeks</span><span>🏛 Classroom</span></div><div class="course-footer"><div><span class="badge badge-cert">Certificate</span></div><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card"><div class="course-thumb" style="background:#FAEEDA"><span class="course-emoji">💻</span></div><div class="card-body"><div class="course-cat">DIGITAL SKILLS</div><div class="course-title">Computer Basics &amp; Internet Safety</div><div class="course-meta"><span>⏱ 3 weeks</span><span>📍 Hybrid</span></div><div class="course-footer"><div><span class="badge badge-free">Free</span></div><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card"><div class="course-thumb" style="background:#FAECE7"><span class="course-emoji">🙏</span></div><div class="card-body"><div class="course-cat">SPIRITUAL GROWTH</div><div class="course-title">Foundations of Christian Faith</div><div class="course-meta"><span>⏱ 8 weeks</span><span>💻 Online</span></div><div class="course-footer"><div><span class="badge badge-free">Free</span></div><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+      </div>
+      <div class="text-center" style="margin-top:32px;">
+        <button class="btn btn-primary" onclick="showPage('courses')">View All Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPRENTICESHIPS PREVIEW -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">PLACEMENTS</span>
+      <h2 class="section-title">Apprenticeship Opportunities</h2>
+      <p class="section-sub">Host organisations offering hands-on learning placements in trades, business and more.</p>
+      <div class="section-divider"></div>
+      <div class="apprent-grid grid-3">
+        <div class="card apprent-card"><div class="card-body"><h3>Carpentry &amp; Furniture Making</h3><div class="apprent-org">Kingsley Woodworks Ltd</div><div class="apprent-tags"><span class="tag tag-green">6 months</span><span class="tag tag-blue">In-person</span><span class="tag tag-amber">2 openings</span></div><p class="apprent-excerpt">Learn traditional joinery and modern furniture production under master craftsmen.</p><div class="apprent-footer"><span>📍 Kingston, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Agricultural Management</h3><div class="apprent-org">Green Roots Farm Co-op</div><div class="apprent-tags"><span class="tag tag-green">12 months</span><span class="tag tag-blue">On-site</span><span class="tag tag-amber">3 openings</span></div><p class="apprent-excerpt">Full-season apprenticeship covering planting, irrigation, harvest and co-op management.</p><div class="apprent-footer"><span>📍 St. Elizabeth, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Web &amp; Graphic Design</h3><div class="apprent-org">Lighthouse Creative Agency</div><div class="apprent-tags"><span class="tag tag-green">3 months</span><span class="tag tag-blue">Remote</span><span class="tag tag-amber">1 opening</span></div><p class="apprent-excerpt">Practical design apprenticeship with real client briefs, mentorship and portfolio building.</p><div class="apprent-footer"><span>📍 Remote</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+      </div>
+      <div class="text-center" style="margin-top:32px;">
+        <button class="btn btn-dark" onclick="showPage('apprenticeships')">View All Placements</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section class="section section-bg">
+    <div class="container">
+      <span class="section-label">GET INVOLVED</span>
+      <h2 class="section-title">Join the Mission</h2>
+      <p class="section-sub">Whether you want to learn, teach, or host — there is a place for you here.</p>
+      <div class="section-divider"></div>
+      <div class="grid-3">
+        <div class="involve-card"><div class="involve-icon">🎓</div><h3>Become a Learner</h3><p>Register for free courses, track your progress and earn certificates.</p><br><button class="btn btn-primary btn-sm" onclick="showReg('learner')">Register Free</button></div>
+        <div class="involve-card"><div class="involve-icon">👨‍🏫</div><h3>Volunteer Tutor</h3><p>Share your skills online or in person. Set your own schedule and location.</p><br><button class="btn btn-olive btn-sm" onclick="showReg('tutor')">Apply Now</button></div>
+        <div class="involve-card"><div class="involve-icon">🏢</div><h3>Offer Apprenticeship</h3><p>Host a learner in your organisation and help build the next generation.</p><br><button class="btn btn-dark btn-sm" onclick="showReg('host')">List a Placement</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE -->
+  <section class="scripture-banner">
+    <div class="container">
+      <blockquote>"For I know the plans I have for you, declares the Lord — plans to prosper you and not to harm you, plans to give you a hope and a future."</blockquote>
+      <cite>JEREMIAH 29:11</cite>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     COURSES PAGE
+     ============================================================ -->
+<div class="page" id="page-courses">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge">LEARNING CATALOGUE</div>
+      <h1>All Courses</h1>
+      <p>Volunteer-taught. Free to access. Certified on completion.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" id="course-filters">
+        <button class="filter-btn active" onclick="filterCourses(this,'all')">All Courses</button>
+        <button class="filter-btn" onclick="filterCourses(this,'agri')">Agriculture</button>
+        <button class="filter-btn" onclick="filterCourses(this,'biz')">Business</button>
+        <button class="filter-btn" onclick="filterCourses(this,'digital')">Digital</button>
+        <button class="filter-btn" onclick="filterCourses(this,'faith')">Faith &amp; Life</button>
+        <button class="filter-btn" onclick="filterCourses(this,'health')">Health</button>
+      </div>
+      <div class="courses-grid grid-4" id="all-courses">
+        <div class="card course-card" data-cat="agri"><div class="course-thumb" style="background:#EAF3DE"><span class="course-emoji">🌱</span></div><div class="card-body"><div class="course-cat">AGRICULTURE</div><div class="course-title">Sustainable Smallholder Farming</div><div class="course-meta"><span>⏱ 6 wks</span><span>💻 Online</span></div><div class="course-footer"><span class="badge badge-free">Free</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="biz"><div class="course-thumb" style="background:#FAEEDA"><span class="course-emoji">💰</span></div><div class="card-body"><div class="course-cat">FINANCIAL LITERACY</div><div class="course-title">Money Management &amp; Savings</div><div class="course-meta"><span>⏱ 4 wks</span><span>🏛 Classroom</span></div><div class="course-footer"><span class="badge badge-cert">Certificate</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="digital"><div class="course-thumb" style="background:#E6F1FB"><span class="course-emoji">💻</span></div><div class="card-body"><div class="course-cat">DIGITAL SKILLS</div><div class="course-title">Computer Basics &amp; Internet Safety</div><div class="course-meta"><span>⏱ 3 wks</span><span>📍 Hybrid</span></div><div class="course-footer"><span class="badge badge-free">Free</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="faith"><div class="course-thumb" style="background:#FAECE7"><span class="course-emoji">🙏</span></div><div class="card-body"><div class="course-cat">SPIRITUAL GROWTH</div><div class="course-title">Foundations of Christian Faith</div><div class="course-meta"><span>⏱ 8 wks</span><span>💻 Online</span></div><div class="course-footer"><span class="badge badge-free">Free</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="health"><div class="course-thumb" style="background:#FBEAF0"><span class="course-emoji">🏥</span></div><div class="card-body"><div class="course-cat">HEALTH &amp; NUTRITION</div><div class="course-title">Community Health &amp; First Aid</div><div class="course-meta"><span>⏱ 5 wks</span><span>🏛 Classroom</span></div><div class="course-footer"><span class="badge badge-cert">Certificate</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="biz"><div class="course-thumb" style="background:#E1F5EE"><span class="course-emoji">🏪</span></div><div class="card-body"><div class="course-cat">ENTREPRENEURSHIP</div><div class="course-title">Starting &amp; Running a Small Business</div><div class="course-meta"><span>⏱ 6 wks</span><span>📍 Hybrid</span></div><div class="course-footer"><span class="badge badge-cert">Certificate</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="agri"><div class="course-thumb" style="background:#EAF3DE"><span class="course-emoji">🐔</span></div><div class="card-body"><div class="course-cat">AGRICULTURE</div><div class="course-title">Poultry &amp; Livestock Basics</div><div class="course-meta"><span>⏱ 4 wks</span><span>📍 Hybrid</span></div><div class="course-footer"><span class="badge badge-free">Free</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+        <div class="card course-card" data-cat="digital"><div class="course-thumb" style="background:#E6F1FB"><span class="course-emoji">📱</span></div><div class="card-body"><div class="course-cat">DIGITAL SKILLS</div><div class="course-title">Social Media for Small Business</div><div class="course-meta"><span>⏱ 2 wks</span><span>💻 Online</span></div><div class="course-footer"><span class="badge badge-free">Free</span><div class="course-actions"><button class="wish-btn" onclick="toggleWish(this)">♡</button><button class="btn btn-dark btn-sm" onclick="showPage('register')">Enrol</button></div></div></div></div>
+      </div>
+      <div class="wishlist-cta">
+        <div class="wishlist-cta-icon">📋</div>
+        <h3>Can't find the course you need?</h3>
+        <p>Submit a course wish and our volunteer tutors will consider adding it to the catalogue.</p>
+        <button class="btn btn-dark btn-sm" onclick="showPage('register')">Submit a Course Wish</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     APPRENTICESHIPS PAGE
+     ============================================================ -->
+<div class="page" id="page-apprenticeships">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge">PLACEMENTS</div>
+      <h1>Apprenticeship Opportunities</h1>
+      <p>Host organisations &amp; individuals offering hands-on learning placements.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="notice-info">📢 Are you an organisation or individual wanting to offer a placement? <strong><a href="#" onclick="showReg('host')">Register here →</a></strong></div>
+      <div class="apprent-grid grid-3">
+        <div class="card apprent-card"><div class="card-body"><h3>Carpentry &amp; Furniture Making</h3><div class="apprent-org">Kingsley Woodworks Ltd</div><div class="apprent-tags"><span class="tag tag-green">6 months</span><span class="tag tag-blue">In-person</span><span class="tag tag-amber">2 openings</span></div><p class="apprent-excerpt">Learn traditional joinery and modern furniture production under master craftsmen.</p><div class="apprent-footer"><span>📍 Kingston, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Agricultural Management</h3><div class="apprent-org">Green Roots Farm Co-op</div><div class="apprent-tags"><span class="tag tag-green">12 months</span><span class="tag tag-blue">On-site</span><span class="tag tag-amber">3 openings</span></div><p class="apprent-excerpt">Full-season apprenticeship covering planting, irrigation, harvest and co-op management.</p><div class="apprent-footer"><span>📍 St. Elizabeth, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Web &amp; Graphic Design</h3><div class="apprent-org">Lighthouse Creative Agency</div><div class="apprent-tags"><span class="tag tag-green">3 months</span><span class="tag tag-blue">Remote</span><span class="tag tag-amber">1 opening</span></div><p class="apprent-excerpt">Practical design apprenticeship with real client briefs, mentorship and portfolio building.</p><div class="apprent-footer"><span>📍 Remote</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Healthcare Support Worker</h3><div class="apprent-org">Hope Community Clinic</div><div class="apprent-tags"><span class="tag tag-green">9 months</span><span class="tag tag-blue">In-person</span><span class="tag tag-amber">2 openings</span></div><p class="apprent-excerpt">Community health support training embedded in a working primary care environment.</p><div class="apprent-footer"><span>📍 Mandeville, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Bookkeeping &amp; Accounts</h3><div class="apprent-org">Grace &amp; Truth Enterprises</div><div class="apprent-tags"><span class="tag tag-green">6 months</span><span class="tag tag-blue">Hybrid</span><span class="tag tag-amber">1 opening</span></div><p class="apprent-excerpt">Practical bookkeeping apprenticeship using local compliance standards.</p><div class="apprent-footer"><span>📍 Montego Bay, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+        <div class="card apprent-card"><div class="card-body"><h3>Early Childhood Education</h3><div class="apprent-org">Canaan Christian Academy</div><div class="apprent-tags"><span class="tag tag-green">12 months</span><span class="tag tag-blue">In-person</span><span class="tag tag-amber">2 openings</span></div><p class="apprent-excerpt">Classroom-based apprenticeship supporting qualified teachers in a Christian school setting.</p><div class="apprent-footer"><span>📍 Spanish Town, JA</span><button class="btn btn-olive btn-sm" onclick="showPage('register')">Apply</button></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     TRAINING SITES PAGE
+     ============================================================ -->
+<div class="page" id="page-sites">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge">LOCATIONS</div>
+      <h1>In-Person Training Sites</h1>
+      <p>Find a classroom, community centre or church venue near you.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="site-search-bar">
+        <input type="text" id="site-search" placeholder="Search by site name or parish…" oninput="filterSites()">
+      </div>
+      <div class="sites-wrapper">
+        <table class="sites-table" id="sites-table">
+          <thead><tr><th>Site Name</th><th>Parish / Location</th><th>Courses Offered</th><th>Schedule</th><th>Status</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mandeville Community Hall</strong></td><td>Manchester, JA</td><td>Literacy, Farming, Health</td><td>Mon &amp; Thu 9am–1pm</td><td><span class="badge badge-active">Active</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>Kingston Gospel Chapel</strong></td><td>Kingston, JA</td><td>IT Skills, Business, Faith</td><td>Sat 8am–12pm</td><td><span class="badge badge-active">Active</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>Savanna-la-Mar Library</strong></td><td>Westmoreland, JA</td><td>Literacy, Digital, Finance</td><td>Tue &amp; Fri 10am–2pm</td><td><span class="badge badge-active">Active</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>May Pen Church of God Hall</strong></td><td>Clarendon, JA</td><td>Agriculture, Life Skills</td><td>Wed 1pm–5pm</td><td><span class="badge badge-active">Active</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>Port Antonio YMCA</strong></td><td>Portland, JA</td><td>Crafts, IT, Entrepreneurship</td><td>Mon–Wed 9am–12pm</td><td><span class="badge badge-upcoming">Opening Soon</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>Old Harbour Baptist Church</strong></td><td>St. Catherine, JA</td><td>Health, Faith, Life Skills</td><td>Sat 9am–1pm</td><td><span class="badge badge-active">Active</span></td><td><a href="#">Contact</a></td></tr>
+            <tr><td><strong>Falmouth Town Centre Hub</strong></td><td>Trelawny, JA</td><td>Business, IT, Agriculture</td><td>Thu &amp; Fri 8am–12pm</td><td><span class="badge badge-upcoming">Opening Soon</span></td><td><a href="#">Contact</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-center" style="margin-top:36px;">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Want to host a training site in your community or church?</p>
+        <button class="btn btn-dark" onclick="showPage('register')">Register a Site</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     REGISTER PAGE
+     ============================================================ -->
+<div class="page" id="page-register">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge">JOIN MISSION.TEL</div>
+      <h1>Create Your Account</h1>
+      <p>Choose your role to get started — it's completely free.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="reg-tabs">
+        <button class="reg-tab active" id="tab-learner" onclick="switchReg('learner')">🎓 Learner</button>
+        <button class="reg-tab" id="tab-tutor" onclick="switchReg('tutor')">👨‍🏫 Volunteer Tutor</button>
+        <button class="reg-tab" id="tab-host" onclick="switchReg('host')">🏢 Organisation / Host</button>
+      </div>
+
+      <!-- LEARNER FORM -->
+      <div id="form-learner">
+        <form class="mtel-form" onsubmit="handleReg(event,'learner')">
+          <div class="form-row">
+            <div class="form-group"><label>FIRST NAME *</label><input type="text" required placeholder="John"></div>
+            <div class="form-group"><label>LAST NAME *</label><input type="text" required placeholder="Brown"></div>
+          </div>
+          <div class="form-group"><label>EMAIL ADDRESS *</label><input type="email" required placeholder="john@email.com"></div>
+          <div class="form-group"><label>PHONE / WHATSAPP</label><input type="tel" placeholder="+1 876 000 0000"></div>
+          <div class="form-group"><label>PARISH / LOCATION</label><select><option value="">Select parish…</option><option>Kingston</option><option>St. Andrew</option><option>St. Thomas</option><option>Portland</option><option>St. Mary</option><option>St. Ann</option><option>Trelawny</option><option>St. James</option><option>Hanover</option><option>Westmoreland</option><option>St. Elizabeth</option><option>Manchester</option><option>Clarendon</option><option>St. Catherine</option><option>Other</option></select></div>
+          <div class="form-section-title">Learning Preferences</div>
+          <div class="form-group"><label>PREFERRED FORMAT</label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"> Online</label><label class="checkbox-item"><input type="checkbox"> Classroom</label><label class="checkbox-item"><input type="checkbox"> Other Location</label></div></div>
+          <div class="form-group"><label>AREAS OF INTEREST</label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"> Agriculture</label><label class="checkbox-item"><input type="checkbox"> Business</label><label class="checkbox-item"><input type="checkbox"> Digital Skills</label><label class="checkbox-item"><input type="checkbox"> Health</label><label class="checkbox-item"><input type="checkbox"> Faith &amp; Life</label><label class="checkbox-item"><input type="checkbox"> Apprenticeship</label><label class="checkbox-item"><input type="checkbox"> Financial Literacy</label><label class="checkbox-item"><input type="checkbox"> Life Skills</label></div></div>
+          <div class="form-group"><label>PASSWORD *</label><input type="password" required placeholder="Create a password (min. 8 characters)" minlength="8"></div>
+          <button type="submit" class="btn-submit">Create Learner Account →</button>
+          <p class="form-note">Already have an account? <a href="#" onclick="showPage('login')">Log in</a></p>
+        </form>
+      </div>
+
+      <!-- TUTOR FORM -->
+      <div id="form-tutor" class="hidden">
+        <form class="mtel-form" onsubmit="handleReg(event,'tutor')">
+          <div class="form-row">
+            <div class="form-group"><label>FIRST NAME *</label><input type="text" required placeholder="Mary"></div>
+            <div class="form-group"><label>LAST NAME *</label><input type="text" required placeholder="Thompson"></div>
+          </div>
+          <div class="form-group"><label>EMAIL ADDRESS *</label><input type="email" required placeholder="mary@email.com"></div>
+          <div class="form-group"><label>PHONE / WHATSAPP</label><input type="tel" placeholder="+1 876 000 0000"></div>
+          <div class="form-group"><label>PARISH / LOCATION</label><select><option value="">Select parish…</option><option>Kingston</option><option>St. Andrew</option><option>Manchester</option><option>St. James</option><option>Westmoreland</option><option>St. Elizabeth</option><option>Clarendon</option><option>St. Catherine</option><option>Other</option></select></div>
+          <div class="form-group"><label>AREAS OF EXPERTISE *</label><textarea required placeholder="Describe your skills, qualifications and teaching experience…"></textarea></div>
+          <div class="form-section-title">Delivery Preferences</div>
+          <div class="form-group"><label>TEACHING MODE</label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"> Online (Video)</label><label class="checkbox-item"><input type="checkbox"> Classroom</label><label class="checkbox-item"><input type="checkbox"> At Learner's Location</label><label class="checkbox-item"><input type="checkbox"> Flexible</label></div></div>
+          <div class="form-row">
+            <div class="form-group"><label>MAX TRAVEL DISTANCE</label><select><option>No travel (online only)</option><option>Up to 5 km</option><option>Up to 10 km</option><option>Up to 25 km</option><option>Up to 50 km</option><option>Any distance</option></select></div>
+            <div class="form-group"><label>HOURS AVAILABLE / WEEK</label><select><option>1–2 hours</option><option>3–5 hours</option><option>6–10 hours</option><option>10+ hours</option></select></div>
+          </div>
+          <div class="form-group"><label>AVAILABILITY (TIME SLOTS)</label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"> Weekday mornings</label><label class="checkbox-item"><input type="checkbox"> Weekday afternoons</label><label class="checkbox-item"><input type="checkbox"> Weekday evenings</label><label class="checkbox-item"><input type="checkbox"> Saturday mornings</label><label class="checkbox-item"><input type="checkbox"> Saturday afternoons</label><label class="checkbox-item"><input type="checkbox"> Sunday afternoons</label></div></div>
+          <div class="form-group"><label>PASSWORD *</label><input type="password" required placeholder="Create a password (min. 8 characters)" minlength="8"></div>
+          <button type="submit" class="btn-submit" style="background:var(--olive);">Register as Volunteer Tutor →</button>
+          <p class="form-note">Already have an account? <a href="#" onclick="showPage('login')">Log in</a></p>
+        </form>
+      </div>
+
+      <!-- HOST FORM -->
+      <div id="form-host" class="hidden">
+        <form class="mtel-form" onsubmit="handleReg(event,'host')">
+          <div class="form-group"><label>ORGANISATION / INDIVIDUAL NAME *</label><input type="text" required placeholder="e.g. Kingsley Woodworks Ltd or James Reid"></div>
+          <div class="form-row">
+            <div class="form-group"><label>CONTACT FIRST NAME *</label><input type="text" required placeholder="First name"></div>
+            <div class="form-group"><label>CONTACT LAST NAME *</label><input type="text" required placeholder="Last name"></div>
+          </div>
+          <div class="form-group"><label>EMAIL ADDRESS *</label><input type="email" required placeholder="contact@organisation.com"></div>
+          <div class="form-group"><label>PHONE / WHATSAPP</label><input type="tel" placeholder="+1 876 000 0000"></div>
+          <div class="form-group"><label>PARISH / LOCATION</label><select><option value="">Select parish…</option><option>Kingston</option><option>St. Andrew</option><option>Manchester</option><option>St. James</option><option>Westmoreland</option><option>St. Elizabeth</option><option>Clarendon</option><option>St. Catherine</option><option>Other</option></select></div>
+          <div class="form-section-title">Apprenticeship Details</div>
+          <div class="form-group"><label>SECTOR / TRADE AREA *</label><input type="text" required placeholder="e.g. Carpentry, Healthcare, IT, Agriculture…"></div>
+          <div class="form-row">
+            <div class="form-group"><label>NUMBER OF PLACEMENTS</label><input type="number" min="1" placeholder="e.g. 2"></div>
+            <div class="form-group"><label>PLACEMENT DURATION</label><select><option>3 months</option><option>6 months</option><option>9 months</option><option>12 months</option><option>18 months</option></select></div>
+          </div>
+          <div class="form-group"><label>PLACEMENT FORMAT</label><div class="checkbox-group"><label class="checkbox-item"><input type="checkbox"> In-person on-site</label><label class="checkbox-item"><input type="checkbox"> Remote / online</label><label class="checkbox-item"><input type="checkbox"> Hybrid</label></div></div>
+          <div class="form-group"><label>DESCRIPTION OF PLACEMENT</label><textarea placeholder="Describe what the apprentice will learn and do day-to-day…"></textarea></div>
+          <div class="form-group"><label>PASSWORD *</label><input type="password" required placeholder="Create a password (min. 8 characters)" minlength="8"></div>
+          <button type="submit" class="btn-submit">Register Organisation →</button>
+          <p class="form-note">Already have an account? <a href="#" onclick="showPage('login')">Log in</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     LOGIN PAGE
+     ============================================================ -->
+<div class="page" id="page-login">
+  <div class="page-hero">
+    <div class="container">
+      <h1>Welcome Back</h1>
+      <p>Log in to your MISSION.tel dashboard.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="login-box">
+        <h2>Log In</h2>
+        <p>Access your learner or tutor dashboard</p>
+        <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>PASSWORD</label><input type="password" placeholder="Your password"></div>
+        <div class="login-divider">
+          <button class="btn-submit" style="flex:1;" onclick="showPage('dashboard-learner')">Login as Learner</button>
+          <button class="btn-submit" style="flex:1;background:var(--olive);" onclick="showPage('dashboard-tutor')">Login as Tutor</button>
+        </div>
+        <p class="form-note" style="margin-top:12px;">Don't have an account? <a href="#" onclick="showPage('register')">Register free</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     LEARNER DASHBOARD
+     ============================================================ -->
+<div class="page" id="page-dashboard-learner">
+  <div class="dash-wrap">
+    <div class="container" style="padding:0;">
+      <div class="dashboard-layout">
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar">JB</div>
+            <div class="dash-user-name">John Brown</div>
+            <div class="dash-user-role">LEARNER</div>
+          </div>
+          <nav class="dash-nav">
+            <ul>
+              <li><a href="#" class="active">📊 Dashboard</a></li>
+              <li><a href="#" onclick="scrollToDash('dash-courses')">📚 My Courses</a></li>
+              <li><a href="#" onclick="scrollToDash('dash-wishlist')">❤️ Wishlist</a></li>
+              <li><a href="#" onclick="scrollToDash('dash-certs')">🏆 Certificates</a></li>
+              <li><a href="#" onclick="scrollToDash('dash-placements')">💼 Apprenticeships</a></li>
+              <li><a href="#" onclick="scrollToDash('dash-schedule')">📅 Schedule</a></li>
+              <li><a href="#" onclick="showPage('courses')">🔍 Browse Courses</a></li>
+              <li><a href="#" onclick="showPage('home')">🚪 Logout</a></li>
+            </ul>
+          </nav>
+        </aside>
+        <main class="dash-main">
+          <div class="dash-title">Welcome back, John!</div>
+          <div class="stat-row">
+            <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">ENROLLED COURSES</span></div>
+            <div class="stat-card"><span class="stat-num">1</span><span class="stat-label">CERTIFICATES EARNED</span></div>
+            <div class="stat-card"><span class="stat-num">4</span><span class="stat-label">WISHLIST ITEMS</span></div>
+          </div>
+          <div id="dash-courses" class="dash-section">
+            <h2>Course Progress</h2>
+            <div class="progress-item"><div class="progress-label"><span>Sustainable Smallholder Farming</span><span style="color:var(--gold);font-weight:700;">75%</span></div><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+            <div class="progress-item"><div class="progress-label"><span>Computer Basics &amp; Internet Safety</span><span style="color:var(--gold);font-weight:700;">40%</span></div><div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div></div>
+            <div class="progress-item"><div class="progress-label"><span>Foundations of Christian Faith</span><span style="color:var(--gold);font-weight:700;">20%</span></div><div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div></div>
+          </div>
+          <div id="dash-schedule" class="dash-section">
+            <h2>Upcoming Sessions</h2>
+            <div class="schedule-item"><div class="sched-date"><div class="sched-day">MON</div><div class="sched-num">02</div></div><div class="sched-info"><h4>Smallholder Farming — Module 5</h4><p>Online · 10:00am – 11:30am · Tutor: Mr. Campbell</p></div></div>
+            <div class="schedule-item"><div class="sched-date"><div class="sched-day">WED</div><div class="sched-num">04</div></div><div class="sched-info"><h4>Computer Basics — Hands-on Lab</h4><p>Mandeville Community Hall · 9:00am – 12:00pm</p></div></div>
+            <div class="schedule-item"><div class="sched-date"><div class="sched-day">SAT</div><div class="sched-num">07</div></div><div class="sched-info"><h4>Christian Faith — Module 2</h4><p>Online · 3:00pm – 4:30pm · Tutor: Pastor James</p></div></div>
+          </div>
+          <div id="dash-wishlist" class="dash-section">
+            <h2>My Wishlist</h2>
+            <div class="enrolled-list">
+              <div class="enrolled-item"><div class="enrolled-info"><span>💰</span> Money Management &amp; Savings</div><button class="btn btn-primary btn-sm" onclick="showPage('register')">Enrol</button></div>
+              <div class="enrolled-item"><div class="enrolled-info"><span>🏥</span> Community Health &amp; First Aid</div><button class="btn btn-primary btn-sm" onclick="showPage('register')">Enrol</button></div>
+            </div>
+          </div>
+          <div id="dash-placements" class="dash-section">
+            <h2>Apprenticeship Opportunities</h2>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Browse placements matched to your interests.</p>
+            <button class="btn btn-olive btn-sm" onclick="showPage('apprenticeships')">View All Placements</button>
+          </div>
+          <div id="dash-certs" class="dash-section">
+            <h2>My Certificates</h2>
+            <div class="enrolled-list">
+              <div class="enrolled-item"><div class="enrolled-info">🏆 Financial Literacy — Completed Jan 2025</div><button class="btn btn-dark btn-sm">Download</button></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TUTOR DASHBOARD
+     ============================================================ -->
+<div class="page" id="page-dashboard-tutor">
+  <div class="dash-wrap">
+    <div class="container" style="padding:0;">
+      <div class="dashboard-layout">
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar tutor">MT</div>
+            <div class="dash-user-name">Mary Thompson</div>
+            <div class="dash-user-role">VOLUNTEER TUTOR</div>
+          </div>
+          <nav class="dash-nav">
+            <ul>
+              <li><a href="#" class="active">📊 Dashboard</a></li>
+              <li><a href="#">👥 My Learners</a></li>
+              <li><a href="#">📚 My Courses</a></li>
+              <li><a href="#">📅 Schedule</a></li>
+              <li><a href="#" id="avail-link">⚙️ Availability</a></li>
+              <li><a href="#" onclick="showPage('courses')">🔍 Course Catalogue</a></li>
+              <li><a href="#" onclick="showPage('home')">🚪 Logout</a></li>
+            </ul>
+          </nav>
+        </aside>
+        <main class="dash-main">
+          <div class="dash-title">Tutor Dashboard</div>
+          <div class="stat-row">
+            <div class="stat-card"><span class="stat-num">12</span><span class="stat-label">ACTIVE LEARNERS</span></div>
+            <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">COURSES TEACHING</span></div>
+            <div class="stat-card"><span class="stat-num">48</span><span class="stat-label">HRS VOLUNTEERED</span></div>
+          </div>
+          <div class="dash-section">
+            <h2>My Teaching Schedule</h2>
+            <div class="schedule-item"><div class="sched-date"><div class="sched-day">MON</div><div class="sched-num">02</div></div><div class="sched-info"><h4>Sustainable Farming — Module 5 (Group A)</h4><p>Online · 10:00am – 11:30am · 5 learners</p></div></div>
+            <div class="schedule-item"><div class="sched-date"><div class="sched-day">THU</div><div class="sched-num">05</div></div><div class="sched-info"><h4>Sustainable Farming — Module 5 (Group B)</h4><p>Mandeville Hall · 9:00am – 11:00am · 7 learners</p></div></div>
+          </div>
+          <div class="dash-section">
+            <h2>My Learners</h2>
+            <div class="enrolled-list">
+              <div class="enrolled-item"><div class="enrolled-info">👤 John Brown — Farming Module 5</div><span class="badge badge-active">Active</span></div>
+              <div class="enrolled-item"><div class="enrolled-info">👤 Sandra Mills — Farming Module 3</div><span class="badge badge-active">Active</span></div>
+              <div class="enrolled-item"><div class="enrolled-info">👤 David Clarke — Farming Module 1</div><span class="badge badge-cert">New</span></div>
+            </div>
+          </div>
+          <div class="dash-section">
+            <h2>Availability Settings</h2>
+            <div class="avail-tags">
+              <span class="tag tag-green">Mon mornings</span>
+              <span class="tag tag-green">Thu mornings</span>
+              <span class="tag tag-blue">Online</span>
+              <span class="tag tag-blue">Classroom</span>
+              <span class="tag tag-amber">Max 25 km travel</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="alert('Availability settings updated!')">Update Availability</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT PAGE
+     ============================================================ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge">OUR STORY</div>
+      <h1>About MISSION.tel</h1>
+      <p>A volunteer-sustained Christian initiative for wholistic empowerment.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Where survival meets thriving — in Christ</h2>
+          <p>MISSION.tel is a volunteer-sustained, Christian initiative online platform focused on wholistic empowerment and development of individuals.</p>
+          <p>We attend the intersection of urgent physical survival, long-term economic thriving and Christian growth — believing that human dignity is best honoured when body, mind, skill and spirit are all nurtured together.</p>
+          <p>Our programmes are free, volunteer-led, and designed to meet people where they are — online, in community halls, churches, or wherever learning can happen.</p>
+          <div class="scripture-pull">"For I know the plans I have for you, declares the Lord — plans to prosper you and not to harm you, plans to give you a hope and a future."<cite>JEREMIAH 29:11</cite></div>
+        </div>
+        <div>
+          <div class="values-grid">
+            <div class="value-item"><div class="value-icon">✝️</div><div class="value-text"><h4>Faith-rooted</h4><p>Christian values underpin every programme and partnership.</p></div></div>
+            <div class="value-item"><div class="value-icon">🤝</div><div class="value-text"><h4>Volunteer-sustained</h4><p>Built and run entirely by volunteers who give their time and skills.</p></div></div>
+            <div class="value-item"><div class="value-icon">🌍</div><div class="value-text"><h4>Wholistic</h4><p>Physical, economic and spiritual needs addressed together.</p></div></div>
+            <div class="value-item"><div class="value-icon">🎯</div><div class="value-text"><h4>Practical</h4><p>Real skills, real placements, real transformation in real communities.</p></div></div>
+            <div class="value-item"><div class="value-icon">♾️</div><div class="value-text"><h4>Accessible</h4><p>Online, classroom and location-based delivery for every situation.</p></div></div>
+            <div class="value-item"><div class="value-icon">📈</div><div class="value-text"><h4>Long-term</h4><p>Investing in lasting economic thriving, not short-term relief.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="scripture-banner">
+    <div class="container">
+      <blockquote>"Train up a child in the way he should go; even when he is old he will not depart from it."</blockquote>
+      <cite>PROVERBS 22:6</cite>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">MISSION<span class="logo-dot">.tel</span></span>
+        <p>A volunteer-sustained, Christian initiative for wholistic empowerment and development — training, apprenticeship, and faith formation in one place.</p>
+        <div class="footer-scripture-quote">"For I know the plans I have for you…" — Jer. 29:11</div>
+      </div>
+      <div class="footer-col">
+        <h4>LEARN</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('courses')">All Courses</a></li>
+          <li><a href="#" onclick="showPage('apprenticeships')">Apprenticeships</a></li>
+          <li><a href="#" onclick="showPage('sites')">Training Sites</a></li>
+          <li><a href="#" onclick="showPage('courses')">Course Wishlist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>GET INVOLVED</h4>
+        <ul>
+          <li><a href="#" onclick="showReg('learner')">Register as Learner</a></li>
+          <li><a href="#" onclick="showReg('tutor')">Volunteer as Tutor</a></li>
+          <li><a href="#" onclick="showReg('host')">Offer a Placement</a></li>
+          <li><a href="#" onclick="showPage('sites')">Host a Training Site</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>INFO</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MISSION.tel &middot; Volunteer-sustained Christian initiative &middot; All rights reserved</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     ALL JAVASCRIPT — SELF-CONTAINED
+     ============================================================ -->
+<script>
+// ---- PAGE ROUTING ----
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + id);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Update nav active state
+  document.querySelectorAll('.nav-list a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  // Close mobile menu
+  document.getElementById('primary-nav').classList.remove('open');
+}
+
+// ---- REGISTER SHORTCUT ----
+function showReg(type) {
+  showPage('register');
+  switchReg(type);
+}
+
+// ---- REGISTRATION TABS ----
+function switchReg(type) {
+  ['learner','tutor','host'].forEach(t => {
+    document.getElementById('form-' + t).classList.toggle('hidden', t !== type);
+    document.getElementById('tab-' + t).classList.toggle('active', t === type);
+  });
+}
+
+// ---- REGISTRATION FORM HANDLER ----
+function handleReg(e, type) {
+  e.preventDefault();
+  const labels = { learner:'Learner', tutor:'Volunteer Tutor', host:'Organisation' };
+  alert('✅ Registration successful! Welcome to MISSION.tel as a ' + labels[type] + '. Redirecting to your dashboard…');
+  showPage(type === 'tutor' ? 'dashboard-tutor' : 'dashboard-learner');
+}
+
+// ---- WISHLIST TOGGLE ----
+function toggleWish(btn) {
+  const isWished = btn.textContent === '♥';
+  btn.textContent = isWished ? '♡' : '♥';
+  btn.style.color = isWished ? '' : '#D4537E';
+  btn.classList.toggle('active', !isWished);
+}
+
+// ---- COURSE FILTER ----
+function filterCourses(btn, cat) {
+  document.querySelectorAll('#course-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#all-courses .course-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ---- TRAINING SITES SEARCH ----
+function filterSites() {
+  const q = document.getElementById('site-search').value.toLowerCase();
+  document.querySelectorAll('#sites-table tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ---- DASHBOARD SCROLL ----
+function scrollToDash(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---- MOBILE MENU ----
+document.getElementById('mobile-toggle').addEventListener('click', function () {
+  document.getElementById('primary-nav').classList.toggle('open');
+});
+
+// ---- CLOSE MOBILE MENU ON NAV CLICK ----
+document.querySelectorAll('.nav-list a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('primary-nav').classList.remove('open');
+  });
+});
+
+// ---- PROGRESS BAR ANIMATION ON DASHBOARD LOAD ----
+function animateProgress() {
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const target = bar.style.width;
+    bar.style.width = '0';
+    setTimeout(() => { bar.style.width = target; }, 200);
+  });
+}
+
+// Init home page active nav
+document.getElementById('nav-home').classList.add('active');
+</script>
+</body>
+</html>
